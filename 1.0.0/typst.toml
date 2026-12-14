@@ -1,0 +1,13 @@
+[package]
+name = "definitely-not-isec-isw-template"
+version = "1.0.0"
+entrypoint = "src/lib.typ"
+description = "An unofficial ISW report template for the Institute of Information Security at TU Graz."
+categories = ["report"]
+disciplines = ["computer-science", "engineering"]
+keywords = ["ISW", "ISEC", "TU Graz", "Introduction to Scientific Working"]
+compiler = "0.15.0"
+
+[template]
+path = "template"
+entrypoint = "report.typ"

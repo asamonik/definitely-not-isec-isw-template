@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text">
+  <info>
+    <title>ISW alphabetic</title>
+    <id>urn:typst:definitely-not-isec-isw-template:isw</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+  </info>
+  <locale xml:lang="en">
+    <style-options punctuation-in-quote="false"/>
+  </locale>
+  <!-- The Typst show rule in references.typ abbreviates this list of family names. -->
+  <macro name="label">
+    <group prefix="[" suffix="]">
+      <choose>
+        <if variable="author">
+          <names variable="author" prefix="ISW‹" suffix="›">
+            <name form="short" delimiter="|"/>
+          </names>
+        </if>
+        <else-if variable="editor">
+          <names variable="editor" prefix="ISW‹" suffix="›">
+            <name form="short" delimiter="|"/>
+          </names>
+        </else-if>
+        <else>
+          <text variable="title" prefix="ISW‹" suffix="›"/>
+        </else>
+      </choose>
+      <date variable="issued"><date-part name="year" form="short"/></date>
+    </group>
+  </macro>
+  <macro name="authors">
+    <names variable="author">
+      <name and="text" initialize="false" et-al-min="21" et-al-use-first="3"/>
+      <substitute><names variable="editor"/></substitute>
+    </names>
+  </macro>
+  <macro name="publication">
+    <choose>
+      <if type="article-journal article-magazine article-newspaper paper-conference chapter" match="any">
+        <group delimiter=". ">
+          <text variable="title" quotes="true"/>
+          <group delimiter=", ">
+            <group delimiter=". ">
+              <group prefix="In: " delimiter=" ">
+                <text variable="container-title" font-style="italic"/>
+                <group delimiter=".">
+                  <text variable="volume"/>
+                  <text variable="issue"/>
+                </group>
+                <choose>
+                  <if type="article-journal article-magazine article-newspaper" match="any">
+                    <date variable="issued" prefix="(" suffix=")"><date-part name="year"/></date>
+                  </if>
+                </choose>
+              </group>
+              <choose>
+                <if type="paper-conference chapter" match="any">
+                  <group delimiter=", ">
+                    <text variable="publisher"/>
+                    <date variable="issued"><date-part name="year"/></date>
+                  </group>
+                </if>
+              </choose>
+            </group>
+            <group delimiter=" ">
+              <label variable="page" form="short"/>
+              <text variable="page"/>
+            </group>
+          </group>
+        </group>
+      </if>
+      <else>
+        <group delimiter=". ">
+          <text variable="title" font-style="italic"/>
+          <text variable="collection-title"/>
+          <text variable="note"/>
+          <group delimiter=", ">
+            <text variable="publisher"/>
+            <date variable="issued"><date-part name="year"/></date>
+          </group>
+        </group>
+      </else>
+    </choose>
+  </macro>
+  <macro name="identifiers">
+    <group delimiter=". ">
+      <group delimiter=": ">
+        <text value="isbn" font-variant="small-caps"/>
+        <text variable="ISBN"/>
+      </group>
+      <choose>
+        <if variable="DOI">
+          <group delimiter=": ">
+            <text value="doi" font-variant="small-caps"/>
+            <text variable="DOI"/>
+          </group>
+        </if>
+        <else-if variable="URL">
+          <group delimiter=" ">
+            <group delimiter=": ">
+              <text value="url" font-variant="small-caps"/>
+              <text variable="URL"/>
+            </group>
+            <date variable="accessed" prefix="(visited on " suffix=")" delimiter="/">
+              <date-part name="month" form="numeric-leading-zeros"/>
+              <date-part name="day" form="numeric-leading-zeros"/>
+              <date-part name="year"/>
+            </date>
+          </group>
+        </else-if>
+      </choose>
+    </group>
+  </macro>
+  <citation disambiguate-add-year-suffix="true">
+    <layout delimiter=", ">
+      <text macro="label"/>
+      <text variable="locator" prefix=", "/>
+    </layout>
+  </citation>
+  <bibliography>
+    <sort><key variable="author"/><key variable="issued"/><key variable="title"/></sort>
+    <layout suffix=".">
+      <text macro="label" display="left-margin" suffix="&#x2002;&#x200a;"/>
+      <group display="right-inline" delimiter=". ">
+        <text macro="authors"/>
+        <text macro="publication"/>
+        <text macro="identifiers"/>
+      </group>
+    </layout>
+  </bibliography>
+</style>
